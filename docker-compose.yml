@@ -1,0 +1,13 @@
+services:
+  rsscalendar:
+    build: .
+    container_name: rsscalendar
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      REFRESH_MINUTES: "30"     # how often to re-fetch ICS sources
+      WINDOW_DAYS: "30"        # events from now through this many days appear in RSS
+      BASE_URL: "http://localhost:8000"
+    restart: unless-stopped

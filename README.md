@@ -1,0 +1,62 @@
+# RSSCalendar
+
+Combine multiple public or password-protected ICS calendars into a single RSS
+feed. Self-hosted, Dockerized, Python 3.13.
+
+## What it does
+
+- Manage a list of ICS source URLs (each optionally protected with HTTP basic auth).
+- Fetches and parses each source on a schedule, expanding recurring events.
+- Exposes **one combined RSS feed** at `/feed.xml` covering the next 30 days.
+- Dark-themed web UI at `/` to add/remove sources and preview upcoming events.
+
+## Run with Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Then open <http://localhost:8000>.
+
+- UI:           http://localhost:8000/
+- RSS feed:     http://localhost:8000/feed.xml
+
+The SQLite database is persisted in the `./data` volume, so your feeds and
+cached events survive restarts.
+
+## Configuration (environment variables)
+
+| Variable          | Default     | Meaning                                            |
+| ----------------- | ----------- | -------------------------------------------------- |
+| `REFRESH_MINUTES` | `30`        | How often to re-fetch all ICS sources               |
+| `WINDOW_DAYS`     | `30`        | Events from now through N days appear in the feed  |
+| `BASE_URL`        | localhost   | Public base URL used for RSS self-links            |
+| `DB_PATH`         | `./data/…`  | SQLite database path                                |
+| `HOST` / `PORT`   | `0.0.0.0:8000` | Bind address                                      |
+
+## Run locally (without Docker)
+
+```bash
+uv venv --python 3.13 && source .venv/bin/activate
+uv pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+## Security notes
+
+- The UI and RSS feed are **open** — no app-level auth. This is intended for
+  localhost / trusted networks. Do not expose the port directly to the internet
+  without putting it behind a reverse proxy with auth.
+- ICS source credentials are stored in plaintext in the local SQLite file. They
+  are used only to fetch the configured ICS URLs.
+
+## Layout
+
+```
+app/
+  main.py   # FastHTML app: routes, UI, scheduler
+  db.py     # SQLite schema + access
+  ics.py    # fetch + parse + recurring expansion
+  rss.py    # build the combined RSS 2.0 feed
+data/       # SQLite database (volume)
+```

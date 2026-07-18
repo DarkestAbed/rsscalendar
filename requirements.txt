@@ -1,0 +1,5 @@
+python-fasthtml>=0.8
+icalendar>=5.0
+recurring-ical-events>=2.0
+httpx>=0.27
+feedgen>=1.0
