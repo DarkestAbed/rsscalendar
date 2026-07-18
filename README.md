@@ -28,11 +28,26 @@ cached events survive restarts.
 
 | Variable          | Default     | Meaning                                            |
 | ----------------- | ----------- | -------------------------------------------------- |
+| `PORT`            | `8000`      | Frontend port the UI and RSS feed are served on    |
 | `REFRESH_MINUTES` | `30`        | How often to re-fetch all ICS sources               |
 | `WINDOW_DAYS`     | `30`        | Events from now through N days appear in the feed  |
 | `BASE_URL`        | localhost   | Public base URL used for RSS self-links            |
 | `DB_PATH`         | `./data/…`  | SQLite database path                                |
-| `HOST` / `PORT`   | `0.0.0.0:8000` | Bind address                                      |
+| `HOST`            | `0.0.0.0`   | Bind address inside the container                   |
+
+For the Docker setup these are read from a `.env` file (see `.env.example`):
+
+```bash
+cp .env.example .env
+# edit .env, e.g. set PORT=8010, then:
+docker compose up --build
+```
+
+You can also set them inline for a single run:
+
+```bash
+PORT=8010 docker compose up --build
+```
 
 ## Run locally (without Docker)
 

@@ -3,11 +3,15 @@ services:
     build: .
     container_name: rsscalendar
     ports:
-      - "8000:8000"
+      # Frontend port is configurable via the PORT env var (default 8000).
+      # Set it in a .env file next to this compose file or in your shell:
+      #   PORT=8010 docker compose up --build
+      - "${PORT:-8000}:${PORT:-8000}"
     volumes:
       - ./data:/app/data
     environment:
-      REFRESH_MINUTES: "30"     # how often to re-fetch ICS sources
-      WINDOW_DAYS: "30"        # events from now through this many days appear in RSS
-      BASE_URL: "http://localhost:8000"
+      PORT: "${PORT:-8000}"          # port uvicorn binds inside the container
+      BASE_URL: "http://localhost:${PORT:-8000}"  # used for RSS self-links & UI link
+      REFRESH_MINUTES: "30"          # how often to re-fetch ICS sources
+      WINDOW_DAYS: "30"              # events from now through this many days appear in RSS
     restart: unless-stopped
