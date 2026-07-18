@@ -28,8 +28,10 @@ docker run -p 8000:8000 -v "$PWD/data:/app/data" \
 
 ## Run with Docker Compose
 
+The compose file pulls the prebuilt image from GHCR (no local build needed):
+
 ```bash
-docker compose up --build
+docker compose up
 ```
 
 Then open <http://localhost:8000>.
@@ -39,6 +41,13 @@ Then open <http://localhost:8000>.
 
 The SQLite database is persisted in the `./data` volume, so your feeds and
 cached events survive restarts.
+
+To build locally instead of pulling (e.g. while developing), use Docker directly:
+
+```bash
+docker build -t rsscalendar:dev . && docker compose up
+# or, temporarily swap the image field in docker-compose.yml for a local tag
+```
 
 ## Configuration (environment variables)
 
@@ -56,13 +65,13 @@ For the Docker setup these are read from a `.env` file (see `.env.example`):
 ```bash
 cp .env.example .env
 # edit .env, e.g. set PORT=8010, then:
-docker compose up --build
+docker compose up
 ```
 
 You can also set them inline for a single run:
 
 ```bash
-PORT=8010 docker compose up --build
+PORT=8010 docker compose up
 ```
 
 ## Run locally (without Docker)

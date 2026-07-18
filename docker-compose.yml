@@ -1,11 +1,11 @@
 services:
   rsscalendar:
-    build: .
+    image: ghcr.io/darkestabed/rsscalendar:latest
     container_name: rsscalendar
     ports:
       # Frontend port is configurable via the PORT env var (default 8000).
       # Set it in a .env file next to this compose file or in your shell:
-      #   PORT=8010 docker compose up --build
+      #   PORT=8010 docker compose up
       - "${PORT:-8000}:${PORT:-8000}"
     volumes:
       - ./data:/app/data
