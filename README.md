@@ -10,6 +10,22 @@ feed. Self-hosted, Dockerized, Python 3.13.
 - Exposes **one combined RSS feed** at `/feed.xml` covering the next 30 days.
 - Dark-themed web UI at `/` to add/remove sources and preview upcoming events.
 
+## Prebuilt image
+
+A multi-arch image is published to the GitHub Container Registry from `main`:
+
+```bash
+docker pull ghcr.io/darkestabed/rsscalendar:latest
+```
+
+You can run it directly without building:
+
+```bash
+docker run -p 8000:8000 -v "$PWD/data:/app/data" \
+  -e BASE_URL=http://localhost:8000 \
+  ghcr.io/darkestabed/rsscalendar:latest
+```
+
 ## Run with Docker Compose
 
 ```bash
